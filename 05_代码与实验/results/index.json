@@ -16,7 +16,7 @@
       "FROZEN_GATE_BUNDLE": 30,
       "LEGACY_OR_INCOMPLETE_METADATA": 7
     },
-    "warnings": 5
+    "warnings": 3
   },
   "warnings": [
     {
@@ -24,16 +24,8 @@
       "code": "MISSING_MANIFEST_STATUS"
     },
     {
-      "prefix": "medium_pilot_qwen_k3_v1",
-      "code": "COMPLETED_WITHOUT_RAW_TRACE"
-    },
-    {
       "prefix": "mock_pilot",
       "code": "MISSING_MANIFEST_STATUS"
-    },
-    {
-      "prefix": "pipeline_pilot_qwen_k3",
-      "code": "COMPLETED_WITHOUT_RAW_TRACE"
     },
     {
       "prefix": "router_ablation_heldout_qwen3_5_9b_v1",
@@ -520,7 +512,7 @@
       "claim_scope": null,
       "artifacts": {
         "manifest": "results/medium_pilot_qwen_k3_v1_manifest.json",
-        "raw": null,
+        "raw": "results/medium_pilot_qwen_k3_v1_samples.jsonl",
         "summary": null,
         "audit": "results/medium_pilot_qwen_k3_v1_audit.json"
       },
@@ -682,7 +674,7 @@
       "claim_scope": null,
       "artifacts": {
         "manifest": "results/pipeline_pilot_qwen_k3_manifest.json",
-        "raw": null,
+        "raw": "results/pipeline_pilot_qwen_k3_samples.jsonl",
         "summary": null,
         "audit": "results/pipeline_pilot_qwen_k3_audit.json"
       },

@@ -2,13 +2,20 @@
 
 This directory turns the frozen held-out experiment into a presentation that is useful to Agent developers. It does not add a new model run or reinterpret the test set.
 
-Current priority, 19 November: assemble the Final report and supplement, then
-support the team's hand-built project slides. The separate ACE paper sharing
-has finished. The live syllabus still lists project sharing in Week 13; no
-exact date, per-team duration, slide submission destination or demo rule was
-found in the course site, Canvas announcements or relevant email checked today.
-The timing plan below is internal. The completed ACE task had its own 10-minute
-limit.
+The project presentation was completed on **30 November 2026**, per the team.
+The instructor's 19 Nov email specified at most **four minutes and six slides**;
+one speaker was allowed. The final hand-built [PPT](2026-11-30_项目分享/5203Final.pptx)
+and [script with accuracy notes](2026-11-30_项目分享/单人讲稿_4分钟.md) are archived.
+The PPT is an unchanged copy of the user's presented file, including animations.
+
+The separate ACE paper-sharing deck, scripts and visual assets are retained in
+[the 16 Nov archive](2026-11-16_ACE论文分享/). Its Figure 2 / Figure 4 / Table 18
+materials refer to [the ACE paper](https://arxiv.org/abs/2510.04618); they are
+teaching illustrations, not results of our project. ACE was related reading,
+not an implemented baseline in the frozen comparison.
+
+The longer narrative and optional visual menu below are earlier preparation
+material. They do not override the actual four-minute, six-slide requirement.
 
 ## One-sentence story
 
@@ -66,7 +73,7 @@ Do not narrate every experiment chronologically. The failed and intermediate run
 
 This framing preserves all of the research work without forcing the audience to remember the protocol-falsification gate, multiple router versions, or each failed schema. Those belong in the report and backup slides as the evidence trail behind the final design.
 
-## Recommended nine-slide arc
+## Earlier nine-slide planning arc (archive)
 
 | Slide | Purpose | Evidence or visual |
 | --- | --- | --- |
@@ -84,7 +91,7 @@ The live narration should spend more time on slides 2, 4, 7, and 8 than on listi
 
 ## Modular run of show
 
-No official final-presentation duration has been verified in the local course requirements, so prepare a compact core that can expand without changing the story:
+The following timing menu predates the 19 Nov email and was superseded by the four-minute limit. It remains an optional longer explanation for later reuse:
 
 - **12-minute core:** 1.5 minutes hook and failure; 1.5 minutes research question and Crash Test; 2 minutes matched design; 2.5 minutes results; 2 minutes deterministic replay; 2 minutes playbook; 0.5 minute close.
 - **Optional 5-minute depth:** baseline definitions, route-versus-grounding failure, exact-token fairness, and one negative audit experiment.
@@ -184,11 +191,12 @@ page gives no explicit reference-page exemption. Methods and Experiments carry 6
 full protocol and results; hand-made slides keep the main story above, and the
 submitted three-page Milestone remains a development checkpoint.
 
-An eight-page [team-review draft](../03_最终报告/Project_Final_Report_Yu_Yeung_Guo_DRAFT.pdf)
-now exists, with [editable LaTeX](../03_最终报告/final_report.tex). It uses the course-linked CVPR template. The 19 Nov rebuild includes teammate
-component and NL failure-layer analyses. Team review and the report-sharing
-declaration remain open. The separate supplementary ZIP is linked from the
-root README.
+The eight-page [submission PDF](../03_最终报告/Project_Final_Report_Yu_Yeung_Guo.pdf)
+and [editable LaTeX](../03_最终报告/final_report.tex) use the course-linked CVPR
+template. The report includes teammate component and NL failure-layer analyses,
+with their post-hoc and unvalidated status visible, and the agreement to share
+with classmates. The separate supplement ZIP is linked from the root README.
+The page allocation below is a planning map, not a claim about exact section lengths.
 
 | Report content | Pages | Source owner / material to assemble |
 | --- | ---: | --- |
@@ -217,9 +225,9 @@ The completed NL diagnostic occupies a short Experiments subsection linked to
 `nl_extraction_dev_diagnostic_qwen_v1`. Explain strict JSON-mode contract failure,
 raw versus post-parser omissions, signed/verified ambiguity, and why all-Handoff
 does not demonstrate useful safety. It is development-only extraction on derived
-families, not a compactor comparison or new held-out result. Verify live
-submission/template rules and sharing preference before final sign-off;
-supplementary material is submitted separately.
+families, not a compactor comparison or new held-out result. Submission rules
+and sharing preference were checked on 30 Nov; supplementary material is
+submitted separately. The root README owns the remaining upload status.
 
 ## Experiment evidence map for speakers
 

@@ -16,6 +16,7 @@ INCLUDED_DIRECTORIES = (
     "05_代码与实验/",
     "03_最终报告/figures/",
     "04_项目展示/figures/",
+    "04_项目展示/2026-11-30_项目分享/",
     "CVPR2026_模板源码/官方源码/",
 )
 INCLUDED_FILES = {
@@ -53,7 +54,7 @@ def main() -> None:
         ["git", "diff", "HEAD", "--name-only", "-z"], cwd=ROOT
     ).decode("utf-8").split("\0")
     manifest = {
-        "status": "team_review",
+        "status": "ready_for_submission",
         "source_git_revision": revision,
         "modified_included_files": [name for name in changed if name in contents],
         "source_code_bytes": source_bytes,
@@ -66,7 +67,7 @@ def main() -> None:
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
     ).encode("utf-8")
     contents["START_HERE.txt"] = (
-        "ARIN 5203 course-project supplement, team-review copy\n\n"
+        "ARIN 5203 course-project supplement, submission copy\n\n"
         "Authors: Qingcheng Yu, Siu Kwun Yeung, Qingyin Guo\n"
         "Use Python 3.12 or newer. The deterministic checks need no model or API key.\n"
         "Enter 05_代码与实验 and run:\n"
@@ -78,8 +79,9 @@ def main() -> None:
         "Open http://127.0.0.1:8765 for the frozen-trace replay.\n"
         "05_代码与实验/README.md documents the CLI red/green example and evidence.\n"
         "04_项目展示/figures contains presentation figures derived from frozen results.\n"
-        "The main report PDF is delivered separately. The root README records\n"
-        "remaining team review and the report-sharing declaration.\n"
+        "04_项目展示/2026-11-30_项目分享 retains the presented slides and script.\n"
+        "The main report PDF is delivered separately. The report includes the\n"
+        "team's agreement to share it with ARIN 5203 classmates.\n"
         "SUPPLEMENT_MANIFEST.json records hashes and the source revision.\n"
     ).encode("utf-8")
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
