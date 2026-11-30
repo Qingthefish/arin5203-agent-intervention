@@ -55,6 +55,15 @@ def build_index(results_dir: Path = RESULTS) -> dict[str, Any]:
             "summary": _artifact_path(results_dir, prefix, "summary.csv"),
             "audit": _artifact_path(results_dir, prefix, "audit.json"),
         }
+        # Early pilots saved per-call raw_output in a declared sample cache.
+        # Recognize that trace without rewriting or promoting the legacy bundle.
+        samples = _artifact_path(results_dir, prefix, "samples.jsonl")
+        if (
+            not paths["raw"].exists()
+            and samples.exists()
+            and f"results/{samples.name}" in manifest.get("outputs_if_run", [])
+        ):
+            paths["raw"] = samples
         present = {name: path.exists() for name, path in paths.items()}
         audit = _load_json(paths["audit"]) if present["audit"] else {}
         if status in {"FAILED", "ABORTED", "ABORTED_DESIGN_REVIEW"}:

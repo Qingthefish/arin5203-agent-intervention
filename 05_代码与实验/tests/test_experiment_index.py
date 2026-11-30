@@ -56,6 +56,34 @@ class ExperimentIndexTests(unittest.TestCase):
         self.assertEqual("MISSING", payload["runs"][0]["status"])
         self.assertEqual("MISSING_MANIFEST_STATUS", payload["warnings"][0]["code"])
 
+    def test_declared_legacy_samples_are_discoverable_without_promotion(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            results = Path(directory)
+            (results / "legacy_manifest.json").write_text(json.dumps({
+                "status": "COMPLETE",
+                "outputs_if_run": ["results/legacy_samples.jsonl"],
+            }), encoding="utf-8")
+            (results / "legacy_samples.jsonl").write_text(
+                json.dumps({"raw_output": "original model output"}) + "\n",
+                encoding="utf-8",
+            )
+            payload = build_index(results)
+        run = payload["runs"][0]
+        self.assertEqual("results/legacy_samples.jsonl", run["artifacts"]["raw"])
+        self.assertEqual("LEGACY_OR_INCOMPLETE_METADATA", run["evidence_tier"])
+        self.assertEqual([], payload["warnings"])
+
+    def test_undeclared_samples_do_not_hide_a_missing_raw_trace(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            results = Path(directory)
+            (results / "legacy_manifest.json").write_text(
+                json.dumps({"status": "COMPLETED"}), encoding="utf-8"
+            )
+            (results / "legacy_samples.jsonl").write_text("{}\n", encoding="utf-8")
+            payload = build_index(results)
+        self.assertIsNone(payload["runs"][0]["artifacts"]["raw"])
+        self.assertEqual("COMPLETED_WITHOUT_RAW_TRACE", payload["warnings"][0]["code"])
+
 
 if __name__ == "__main__":
     unittest.main()
