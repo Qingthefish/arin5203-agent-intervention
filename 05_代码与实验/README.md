@@ -456,8 +456,10 @@ python3 scripts/package_final_supplement.py
 The ZIP is written to
 `../03_最终报告/Project_Final_Supplement_Yu_Yeung_Guo.zip`. It includes tracked
 research source, tests, configs, all archived results and failures, replay,
-technical documentation, the manuscript source and the retained course-template
-sources. A manifest records the source Git revision, modified included paths
+technical documentation, the manuscript source, the unchanged 30 Nov presented
+slides/script and the retained course-template sources. The separate ACE
+paper-sharing assets remain in the research repository, outside this course-project
+ZIP. A manifest records the source Git revision, modified included paths
 and SHA-256 of each file. The builder verifies every archived hash and enforces
 10 MB limits for both the ZIP and included source code. Stage newly authored
 source files before building so they appear in the tracked-file inventory.
@@ -468,7 +470,9 @@ and use the reproduction commands below. Optional plot regeneration uses
 `requirements-presentation.txt`. The checked-in report figure can be used
 directly. To rebuild the manuscript with Tectonic, enter `03_最终报告/` and run
 `tectonic final_report.tex`; the included template sources resolve relatively.
-The report-sharing declaration and team review are recorded in the root README.
+The submission PDF includes agreement to share with classmates. The root
+README records the deadline and actual upload status; packaging does not submit
+anything to Canvas.
 
 ### Run one composed action workflow
 
@@ -570,7 +574,11 @@ standard library; no model weights, API keys or company data are stored here.
 
 ## Evidence and Artifact Sources
 
-`results/index.json` is generated discovery metadata. Use each run's manifest
+`results/index.json` is generated discovery metadata. Early manifest-declared
+`*_samples.jsonl` caches are indexed as raw traces when `*_raw.jsonl` is absent;
+this does not upgrade incomplete legacy bundles to frozen gates. Missing status
+metadata remains an explicit warning. Frozen files are never renamed to fit
+the index. Use each run's manifest
 for configuration, hashes, identity, calls, timing and usage; its summary for
 metrics; and its audit for protocol checks. Regenerate and check the index
 after adding artifacts. Do not edit it manually.

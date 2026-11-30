@@ -21,7 +21,7 @@ Teammate `qingyg086` contributed report figures and bootstrap intervals, paired
 trace analysis, a post-hoc router ablation and Milestone revisions. PRs #2–#6
 are merged; the original frozen methods, data and scores are unchanged.
 
-## Current Snapshot — 2026-11-19
+## Current Snapshot — 2026-11-30
 
 | Workstream | Status | Evidence or entry point |
 | --- | --- | --- |
@@ -30,7 +30,7 @@ are merged; the original frozen methods, data and scores are unchanged.
 | Additional evidence | Budget sweep and durable-store test complete; teammate post-hoc paired/bootstrap analyses and router ablation are archived separately. The ablation uses a different model build and is not another untouched test. | [Experiment index](05_代码与实验/results/index.json), [Ablation summary](05_代码与实验/results/router_ablation_heldout_qwen3_5_9b_v1_summary.json) |
 | Milestone | Submitted 6 Nov at 17:50; Canvas now shows 92/100. The visible comments contain team-member information. No instructor explanation was visible; PDF annotation access could not be completed. | [Canvas item](https://canvas.ust.hk/courses/71916/assignments/461590), [Submitted PDF](02_里程碑/Project_Milestone_Yu_Yeung_Guo.pdf), [LaTeX source](02_里程碑/milestone.tex) |
 | AI paper/model sharing | Completed, per the team's 19 Nov update. The ACE title/link in row 19 and anonymous view/download were verified on 16 Nov. This was the separate 10-minute, 5% paper-sharing task. | [Schedule, row 19](https://docs.google.com/spreadsheets/d/1dGBKnn5RbBlhXROIEPmw-c7BQL4mejrDl5gUnpB1UDo/edit#gid=0&range=A19:F19) |
-| Presentation | Low-density three-step replay; case/strategy matrix and trace details remain expandable. Seven evidence figures are available; team hand-builds PPT. | [Presentation guide](04_项目展示/README.md), [Playbook](04_项目展示/Agent_Memory_Playbook.md) |
+| Presentation | Completed 30 Nov, per the team. The six-slide, four-minute project talk and script are archived; the earlier ACE sharing remains a separate activity. | [Presented PPT](04_项目展示/2026-11-30_项目分享/5203Final.pptx), [Script and accuracy notes](04_项目展示/2026-11-30_项目分享/单人讲稿_4分钟.md), [Presentation guide](04_项目展示/README.md) |
 | Reusable toolkit | Public research preview; contract-validation hardening is in patch v0.1.1. | [Standalone repository](https://github.com/Qingthefish/agent-memory-crash-test) |
 | Commit-time gate | Integrated; original v1 deterministic evidence is preserved, with current applied-receipt and retry fixes checked separately. In-process simulation only. | [Original audit](05_代码与实验/results/commit_time_gate_deterministic_v1_audit.json), [Runbook](05_代码与实验/README.md#commit-time-evidence-freshness-gate) |
 | Confirmation lifecycle | Integrated with strict reply-decision validation, channel-bound responder fixtures, action binding, expiry, revalidation and execute-once simulation. | [Technical notes](05_代码与实验/docs/human-intervention.md) |
@@ -38,8 +38,8 @@ are merged; the original frozen methods, data and scores are unchanged.
 | Composed action loop | Synthetic hotel workflow with grounding, confirmation and commit-time mutation; known applied receipts reconcile errors, unknown outcomes stop automatic resume. | [Runnable example](05_代码与实验/examples/guarded_hotel_workflow.py), [Outcome handling](05_代码与实验/docs/integration.md#reconcile-an-error-after-the-side-effect) |
 | Natural-language extension | Frozen development diagnostic complete: all routes Handoff. A zero-call post-hoc re-parse (11 Nov) attributes every rejected claim to scope typing and exposes ignored holds; interface v3 is implemented and unit-tested but **experimental and unvalidated**. Its validation run on five unseen dev families was attempted on local `qwen3.8:27b` and failed before any generation: this Ollama build's MLX backend lacks structured-output support (HTTP 501, 0/30 calls). The failed bundle is preserved, and no validation result exists yet. No end-to-end readiness claim. | [Diagnostic audit](05_代码与实验/results/nl_extraction_dev_diagnostic_qwen_v1_audit.json), [Re-parse audit](05_代码与实验/results/nl_extraction_dev_reparse_v3_posthoc_v1_audit.json), [v3 runbook](05_代码与实验/README.md#interface-v3-and-the-failure-layer-re-parse) |
 | Component comparison | Post-hoc, zero-call reading of the frozen run. Typed direct routing exceeds the task-aware summary; their audited routes coincide. The primary audit bundles lookup and checking. Hidden holds account for their remaining harm. | [Factorial audit](05_代码与实验/results/factorial_ablation_heldout_posthoc_v1_audit.json), [Runbook](05_代码与实验/README.md#memory-x-verification-factorial) |
-| Final report | Eight-page team-review draft including references, rebuilt and visually checked in the course-linked CVPR template. Includes teammate component and extraction analyses. Team review and report-sharing declaration remain. Due 5 Dec, 23:59 Hong Kong time. | [Review PDF](03_最终报告/Project_Final_Report_Yu_Yeung_Guo_DRAFT.pdf), [LaTeX source](03_最终报告/final_report.tex) |
-| Supplement | Separate review ZIP contains source, frozen evidence, failure records, tests, replay and template sources, with file hashes and reproduction instructions. Both ZIP and code are below 10 MB. | [Supplement ZIP](03_最终报告/Project_Final_Supplement_Yu_Yeung_Guo.zip), [Packaging instructions](05_代码与实验/README.md#package-the-final-supplement) |
+| Final report | Submission copy: eight pages including references, course-linked CVPR template, all three names and agreement to share with classmates. Includes explicitly post-hoc component and extraction analyses. Due 5 Dec, 23:59 Hong Kong time; not yet submitted. | [Final PDF](03_最终报告/Project_Final_Report_Yu_Yeung_Guo.pdf), [LaTeX source](03_最终报告/final_report.tex), [Canvas Final Report](https://canvas.ust.hk/courses/71916/assignments/465010) |
+| Supplement | Separate submission ZIP contains source, frozen evidence, failure records, tests, replay, presented slides and template sources, with file hashes and reproduction instructions. Both ZIP and code are below 10 MB. | [Supplement ZIP](03_最终报告/Project_Final_Supplement_Yu_Yeung_Guo.zip), [Packaging instructions](05_代码与实验/README.md#package-the-final-supplement) |
 
 Exact calls, timings, tokens and scores live in manifests, summaries and audits. Historical pilots, failed gates and design changes are recorded in [项目复盘.md](项目复盘.md); the homepage is a current map, not a second experiment diary.
 
@@ -66,88 +66,59 @@ The engineering takeaway is to treat conversational memory as a cache and valida
 
 The [related-work review](05_代码与实验/docs/related-work.md) distinguishes borrowed mechanisms from this project's integration. The [integration guide](05_代码与实验/docs/integration.md) maps current provider hooks to the application-owned proof boundary; it also explains why opaque compaction is not covered by a retained-ID snapshot alone.
 
-## Next Work and Stopping Rule
+## Closeout and Stopping Rule
 
-The core experimental comparison and the separate ACE sharing are complete.
-The next deliverables are the Final report and separate supplementary file,
-followed by the course-project presentation. The team's 19 Nov integration
-review checks the new PR #7 analyses and experimental interface, preserves the
-original evidence, and rebuilds the report within the page limit. The
-component comparison supports the joint lookup-plus-checking effect in this
-run. Its post-hoc status and the different-build router ablation remain visible.
+The core experiments, ACE paper sharing and 30 Nov project presentation are
+complete. The two teammates' pushed branches have been integrated into `main`;
+all remote branch tips were checked on 30 Nov, with no outstanding PR or open
+Issue. This does not cover work that a teammate has not pushed.
 
-The remaining work is team review of the eight-page manuscript, a report-sharing
-declaration, hand-built project slides, and the actual Canvas upload when the
-Final item opens. The presentation uses one familiar travel case, the matched
-comparison, the hidden-hold boundary, and an actionable developer procedure.
-Further model experiments require an unanswered question that could change a
-design decision. The experimental v3 extraction validation remains optional.
+The required remaining action is to upload the Final PDF and separate
+supplement ZIP, then verify the Canvas receipt and downloaded file hashes.
+The team has agreed to share the report with classmates; that declaration is
+in the report. The submission files live together in `03_最终报告/`.
+The user-maintained slide deck is archived without changing its content,
+layout or animations. The prior DRAFT PDF is superseded; Git retains its history.
 
-The optional **development-only natural-language extraction diagnostic** has
-completed once on four existing families, both variants and all siblings.
-The frozen JSON-mode interface is brittle: parser rejection and field mismatch
-lead to uniform Handoff, not useful safety discrimination. Authentication wording
-also limits interpreting every canonical mismatch as a model error. This does
-not change the main held-out result or establish that schema-constrained
-extraction cannot work. No automatic tuning run or expansion follows.
+| Item | Disposition |
+| --- | --- |
+| Final upload | Pending. Use the PDF and ZIP linked above; no Canvas submission has been made during closeout. |
+| Team contributions | All pushed work integrated; original authors and experimental artifacts preserved. |
+| Presentation wording | Accuracy notes travel with the archived script: 22/22 counts complete/noise contexts, strong methods tie, and critical deletions can precede compaction. Historical presented files are not rewritten. |
+| Free-text extraction v3 | Experimental and independently unvalidated. Its schema-backend failure stays archived; no new run is needed to finish the bounded project. |
+| Live integration | Simulator adapters demonstrate a reusable procedure, not production authentication or distributed safety. Extending them is optional future work. |
+| Early artifact metadata | The generated index recognizes the two manifest-declared `samples.jsonl` raw traces. Three legacy manifests still lack standard status; they remain warnings, not certified frozen gates. |
 
-The integration preserves the contributor's v1 artifacts and failures. Human
-workflow v1.3 and the NL-v2 grounding compatibility path have separate acceptance
-plans and unit checks; no new formal result bundle was generated. The frozen
-main comparison is unchanged. One synthetic hotel example now composes the
-modules: preserve grounding vetoes, ask only when authority is repairable,
-and delegate the sole simulated mutation to the commit gate. Authentication
-and extraction are fixtures; this is not a real authenticated booking service.
-The latest fault checks also separate an exception from the execution outcome:
-only a trusted applied receipt establishes reconciled success, while an unknown
-outcome closes the request and is never reported as definitely unexecuted.
+The [retrospective](项目复盘.md) owns the decisions, failed approaches and research
+history. The [technical runbook](05_代码与实验/README.md) owns reproduction, and the
+[generated index](05_代码与实验/results/index.json) discovers archived runs.
+The append-only integrity ledger protects original results; changing the index
+must not rewrite raw outputs, manifests, frozen datasets, methods or scores.
+No extra experiments, figures or feature work are required for submission.
 
-The latest submitted Milestone and the repository's three-page PDF now match
-byte for byte. The earlier two-page submission has been superseded by the
-user's 17:50 resubmission; all members should use this same repository PDF.
-Post-hoc ablation raw records, memory hashes, original direct-prompt hashes and
-reported counts were checked; the new model build remains explicitly distinct
-from the frozen run. Its legacy manifest lacks standard completion/usage
-metadata and an audit bundle, so the index must not promote it to a frozen
-gate result or silently include it in old manifest-based call totals. Before
-any further ablation launch, bring its runner into the existing plan-only,
-dual-explicit-flag and artifact conventions. No new run is needed for today's
-submission. The useful engineering handoff is runnable code, trace export and
-explicit adapter contracts. A live compactor adapter remains optional.
+### Final submission checklist, verified 30 Nov 2026
 
-| Engineering extension | Current state | Acceptance question |
-| --- | --- | --- |
-| Commit-time freshness | Integrated and deterministically checked; not yet a live-tool or distributed guarantee. | Do holds/revocations, changed arguments and retries remain correct at the simulated mutation boundary? |
-| [Human intervention](05_代码与实验/docs/human-intervention.md) | Integrated; unit acceptance includes the scripted matrix and malformed-reply regression. | Can only the named responder repair a bound gap, without replay, stale permission or duplicate execution? |
-| [Field grounding](05_代码与实验/docs/evidence-grounding.md) | Integrated; current NL-v2 fixture compatibility checked, v1 failure evidence preserved. | Does source text support each field within the declared profile, without confusing textual support with authentication? |
-| [Composed hotel loop](05_代码与实验/examples/guarded_hotel_workflow.py) | Source and clean-install example checks complete under the existing simulator assumptions. | Does a grounding veto survive the adapter, and can a hold introduced after confirmation still prevent the actual mutation? |
-
-Further experiments need a concrete unanswered question that could change a design decision or claim. Extra model calls, models or charts alone are not a reason to run them.
-
-### Final submission checklist, verified 19 Nov 2026
-
-The [live project instructions](https://cqf.io/ARIN5203/project.html) require
-these deliverables. The [Canvas assignment list](https://canvas.ust.hk/courses/71916/assignments)
-currently contains Proposal and Milestone, with no Final Report upload item.
+The [official project instructions](https://cqf.io/ARIN5203/project.html) and
+[Canvas Final Report item](https://canvas.ust.hk/courses/71916/assignments/465010)
+were checked. The upload item is open. Its deadline is **5 Dec 2026, 23:59 Hong
+Kong time**; the later 9 Dec upload-window closure is not the deadline.
 
 | Deliverable | Instructor requirement | Current action |
 | --- | --- | --- |
-| Final report | PDF, 6–8 pages, provided template, abstract at most 300 words, all three names; one member submits. Due 5 Dec 2026 at 23:59 Hong Kong time. | Review the eight-page draft, including references within that limit, and settle the report-sharing declaration before exporting the submission copy. |
-| Supplement | Separate PDF or ZIP; relevant source, demos and visualizations. Code over 10 MB and model checkpoints are excluded by the course instructions. | Use the hashed ZIP and its code README. Rebuild after changing included files. |
-| Course-project sharing | Syllabus lists Week 13. | Exact date, team duration, slide-upload destination and demo rules have not been published in the sources checked. The ACE task's 10-minute rule belongs to that earlier task. |
+| Final report | PDF, 6–8 pages, provided template, abstract at most 300 words, all three names; one member submits. | Use the canonical Final PDF, which includes references within eight pages and the sharing declaration. |
+| Supplement | Separate PDF or ZIP; relevant source, demos and visualizations. Source code must not exceed 10 MB; no model checkpoints. | Upload the separately packaged ZIP alongside the report. The Canvas upload form supports an additional file. |
+| Course-project presentation | 19 Nov email: at most four minutes and six slides; one speaker allowed; slide link in the schedule's first column. | Completed 30 Nov, per the user. Canvas's presentation item is for recording scores only. |
 
 The report rubric is Introduction 10%, Related Work 10%, Data 10%, Methods 30%,
-Experiments 30%, Conclusion 5%, and Writing/Formatting 5%. The source does not
-explicitly exempt references from the page limit; the review draft includes
-them within eight pages. It asks authors to state whether the report may be
-shared with classmates. Source reuse must be cited in the report body.
+Experiments 30%, Conclusion 5%, and Writing/Formatting 5%. The report cites
+borrowed methods and keeps extraction/generalization limitations visible.
+Milestone remains the three-page PDF submitted 6 Nov at 17:50 and graded 92/100;
+no Milestone revision is needed. The separate ACE presentation is also complete.
 
-Before upload, all members should review the same report and supplement from
-`03_最终报告/`. One submitting member is sufficient under the official rule.
-The local DRAFT filename marks team-review status. A successful Canvas receipt
-and uploaded-file comparison complete submission verification once the item
-opens. The completed Milestone remains the three-page PDF submitted at 17:50
-on 6 Nov and graded 92/100.
+Assignment 3 is outside this repository's editing scope. Canvas showed its
+written PDF and code ZIP submitted 26 Nov at 19:27; its 2 Dec deadline does not
+create another pending project deliverable. Both presentation items explicitly
+say “For recording scores only”; their “No submission” label needs no file upload.
 
 ## Start Here
 

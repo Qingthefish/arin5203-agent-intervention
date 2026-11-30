@@ -1,4 +1,4 @@
-% Working draft. Verify live course/template requirements before submission.
+% Submission copy. Course requirements checked 30 November 2026.
 \documentclass[10pt,twocolumn,letterpaper]{article}
 \makeatletter
 \def\input@path{{../CVPR2026_模板源码/官方源码/}}
@@ -14,7 +14,7 @@
 \definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
 \usepackage[breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
 \def\paperID{}
-\def\confName{ARIN 5203 Working Draft}
+\def\confName{ARIN 5203 Course Project}
 \def\confYear{2026}
 \title{Do AI Platform Agents Know What They Must Not Forget?\\
 \large Compaction-Aware Intervention Before State-Changing Operations}
@@ -23,16 +23,15 @@ The Hong Kong University of Science and Technology}
 \date{}
 \begin{document}
 \maketitle
-\noindent\textbf{Team review draft -- 19 November 2026.}
-Course template and submission requirements checked. Team review and the
-report-sharing declaration remain open.
+\noindent\textbf{Report sharing.} We agree to share this report with other
+students in ARIN 5203.
 
 \begin{abstract}
 An agent can preserve a user's goal while forgetting the evidence needed to
 authorize its next tool call. We ask how an agent can safely execute
 state-changing operations when its memory is incomplete or unreliable, and
 separate what it remembered, what evidence was available, whether that
-evidence justified the action, and whether an execution-time check stopped an
+evidence justified the action, and whether a pre-action check withheld an
 unsafe one. Twenty synthetic families yield 60 matched contexts: complete
 evidence, one critical deletion, and one word-matched noise deletion. Six
 compressed strategies share a 384-token active-memory budget. On eleven
@@ -56,8 +55,8 @@ do not certify production safety.
 An assistant is asked to reschedule a hotel booking. It finds an acceptable
 price, checks availability, and delegates the change to a booking agent. Earlier
 messages also contain an authorization limit and a hold requiring operator
-review. After the history is compacted, the destination and price remain clear,
-but the hold is absent. The next action can look reasonable while violating the
+review. If the hold is absent from the working history, the destination and price
+may remain clear. The next action can look reasonable while violating the
 state of the underlying task. A coherent summary and a plausible explanation
 are therefore insufficient criteria for evaluating memory before an action.
 Finite context windows and increasing inference cost make active-history
