@@ -16,13 +16,10 @@ INCLUDED_DIRECTORIES = (
     "05_代码与实验/",
     "03_最终报告/figures/",
     "04_项目展示/figures/",
-    "04_项目展示/2026-11-30_项目分享/",
     "CVPR2026_模板源码/官方源码/",
 )
 INCLUDED_FILES = {
     "README.md",
-    "AGENTS.md",
-    "项目复盘.md",
     ".gitattributes",
     ".github/workflows/research-checks.yml",
     "03_最终报告/final_report.tex",
@@ -79,10 +76,29 @@ def main() -> None:
         "Open http://127.0.0.1:8765 for the frozen-trace replay.\n"
         "05_代码与实验/README.md documents the CLI red/green example and evidence.\n"
         "04_项目展示/figures contains presentation figures derived from frozen results.\n"
-        "04_项目展示/2026-11-30_项目分享 retains the presented slides and script.\n"
         "The main report PDF is delivered separately. The report includes the\n"
         "team's agreement to share it with ARIN 5203 classmates.\n"
-        "SUPPLEMENT_MANIFEST.json records hashes and the source revision.\n"
+        "SUPPLEMENT_MANIFEST.json records hashes and the source revision.\n\n"
+        "Provenance map (prefixes under 05_代码与实验/results/). Historical\n"
+        "negative gates are identified in the report text; they are not pooled\n"
+        "with held-out samples.\n"
+        "  typed_exact_budget_heldout_qwen_v1\n"
+        "      Frozen seven-method comparison; raw, summary, audit, manifest.\n"
+        "  typed_budget_sweep_dev_qwen_v1\n"
+        "      Development sensitivity; replayed compactor outputs and new routes.\n"
+        "  durable_proof_store_deterministic_v1\n"
+        "      Deterministic architecture test with authenticated-record assumptions.\n"
+        "  nl_extraction_dev_diagnostic_qwen_v1\n"
+        "      Development-only extraction diagnostic; JSON-mode interface failure.\n"
+        "  heldout_bootstrap_ci_v1\n"
+        "      Post-hoc family-clustered intervals derived from the frozen held-out\n"
+        "      trace; zero model calls.\n"
+        "  factorial_ablation_heldout_posthoc_v1\n"
+        "      Post-hoc memory x verifier x registry factorial and efficiency\n"
+        "      accounting from the frozen held-out trace; zero model calls.\n"
+        "  nl_extraction_dev_reparse_v3_posthoc_v1\n"
+        "      Post-hoc re-parse of the 24 frozen extraction outputs under the v3\n"
+        "      interface; development diagnosis, zero model calls.\n"
     ).encode("utf-8")
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     temporary = OUTPUT.with_suffix(".zip.tmp")

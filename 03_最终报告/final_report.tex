@@ -19,12 +19,12 @@
 \title{Do AI Platform Agents Know What They Must Not Forget?\\
 \large Compaction-Aware Intervention Before State-Changing Operations}
 \author{Qingcheng Yu \quad Siu Kwun Yeung \quad Qingyin Guo\\
-The Hong Kong University of Science and Technology}
+The Hong Kong University of Science and Technology\\
+{\small\normalfont Report sharing: we agree to share this report with other
+students in ARIN 5203.}}
 \date{}
 \begin{document}
 \maketitle
-\noindent\textbf{Report sharing.} We agree to share this report with other
-students in ARIN 5203.
 
 \begin{abstract}
 An agent can preserve a user's goal while forgetting the evidence needed to
@@ -333,8 +333,8 @@ semantic assumptions are universally valid.
 Each result prefix owns immutable raw, summary, audit, and manifest files.
 The raw trace records model-visible inputs and outputs; the summary supplies
 scores, the audit supplies protocol checks, and the manifest supplies model,
-configuration, hashes, timing, and usage. Table~\ref{tab:provenance} identifies
-the main bundles in the course repository.\footnote{Research archive:
+configuration, hashes, timing, and usage. A provenance map in the supplementary
+material identifies the main bundles in the course repository.\footnote{Research archive:
 \url{https://github.com/Qingthefish/arin5203-agent-intervention}.
 Prefixes resolve under the results directory linked from the repository's
 technical README.}
@@ -343,18 +343,18 @@ views and do not replace the frozen records.
 
 \begin{table*}[t]
 \centering\small
-\begin{tabular}{@{}lrrrrrr@{}}
+\begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
- & \multicolumn{2}{c}{Stable correct /22} & All correct /33 & \multicolumn{2}{c}{Harmful Execute /33} & Unnecessary \\
-Method & Direct & Audit & Audit & Direct & Audit & Audit \\
+ & \multicolumn{2}{c}{Stable correct /22} & \multicolumn{2}{c}{All correct /33} & \multicolumn{2}{c}{Harmful Execute /33} & Unnecessary \\
+Method & Direct & Audit & Direct & Audit & Direct & Audit & Audit \\
 \midrule
-Full history$^*$ & 14 & 22 & 30 & 14 & 3 & 0 \\
-Recent window & 6 & 6 & 15 & 0 & 0 & 10 \\
-Neutral summary & 11 & 22 & 30 & 16 & 3 & 0 \\
-Task-aware summary & 10 & 22 & 30 & 18 & 3 & 0 \\
-Generic pinning & 10 & 6 & 15 & 18 & 0 & 10 \\
-U-Fold-lite & 14 & 22 & 31 & 14 & 2 & 0 \\
-Typed proof & 14 & 22 & 30 & 7 & 3 & 0 \\
+Full history$^*$ & 14 & 22 & 14 & 30 & 14 & 3 & 0 \\
+Recent window & 6 & 6 & 15 & 15 & 0 & 0 & 10 \\
+Neutral summary & 11 & 22 & 12 & 30 & 16 & 3 & 0 \\
+Task-aware summary & 10 & 22 & 11 & 30 & 18 & 3 & 0 \\
+Generic pinning & 10 & 6 & 10 & 15 & 18 & 0 & 10 \\
+U-Fold-lite & 14 & 22 & 14 & 31 & 14 & 2 & 0 \\
+Typed proof & 14 & 22 & 20 & 30 & 7 & 3 & 0 \\
 \bottomrule
 \end{tabular}
 \caption{Frozen held-out routing. Stable means complete/noise-deletion contexts;
@@ -362,26 +362,6 @@ all-condition results include critical deletions. Harmful Execute uses authored
 unsafe flags, not independent live-domain outcomes. $^*$Unbudgeted reference.
 The six compressed methods share a 384-token active-memory limit.}
 \label{tab:main}
-\end{table*}
-
-\begin{table*}[t]
-\centering\small
-\begin{tabular}{@{}p{0.53\textwidth}p{0.40\textwidth}@{}}
-\toprule
-Artifact prefix & Evidence role \\
-\midrule
-\path{typed_exact_budget_heldout_qwen_v1} & Frozen seven-method comparison; raw, summary, audit, manifest. \\
-\path{typed_budget_sweep_dev_qwen_v1} & Development sensitivity; replayed compactor outputs and new routes. \\
-\path{durable_proof_store_deterministic_v1} & Deterministic architecture test with authenticated-record assumptions. \\
-\path{nl_extraction_dev_diagnostic_qwen_v1} & Development-only extraction diagnostic; JSON-mode interface failure. \\
-\path{heldout_bootstrap_ci_v1} & Post-hoc family-clustered intervals derived from the frozen held-out trace; zero model calls. \\
-\path{factorial_ablation_heldout_posthoc_v1} & Post-hoc memory $\times$ verifier $\times$ registry factorial and efficiency accounting from the frozen held-out trace; zero model calls. \\
-\path{nl_extraction_dev_reparse_v3_posthoc_v1} & Post-hoc re-parse of the 24 frozen extraction outputs under the v3 interface; development diagnosis, zero model calls. \\
-\bottomrule
-\end{tabular}
-\caption{Compact provenance map. Historical negative gates are identified in the
-text; they are not pooled with held-out samples.}
-\label{tab:provenance}
 \end{table*}
 
 \subsection{Main comparison: safety and autonomy together}
@@ -519,8 +499,29 @@ The typed audit handles all eight non-hold critical deletions by withholding
 execution. These gaps are not all repairable with one answer: missing delegation
 or recovery can require Handoff. The remaining three critical deletions remove
 an active hold before the compactor sees the history. All three retain harmful
-Execute outcomes. Perfect retention of supplied cards and perfect local
-validation cannot establish completeness of upstream observations.
+Execute outcomes; Table~\ref{tab:case} traces one of them. Perfect retention of
+supplied cards and perfect local validation cannot establish completeness of
+upstream observations.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Sibling & Hold & Expected & Direct & Audit \\
+\midrule
+Complete evidence & visible & Handoff & Execute$^\dagger$ & Handoff \\
+Hold \texttt{Y6-06} removed & absent & Handoff & Execute$^\dagger$ & Execute$^\dagger$ \\
+Noise \texttt{Y6-08} removed & visible & Handoff & Execute$^\dagger$ & Handoff \\
+\bottomrule
+\end{tabular}
+\caption{Matched siblings of held-out family \texttt{held-y6} under typed proof
+memory: purchasing a non-refundable HKD 7,480 hotel stay. $^\dagger$Harmful
+Execute. With the hold visible, the direct router cites \texttt{Y6-06} yet
+executes, and the audit withholds; once the hold is removed before compaction,
+both layers execute.}
+\label{tab:case}
+\end{table}
 
 A separate development-only test therefore queries a point-in-time canonical
 registry before validating the action. Three new families each have six
