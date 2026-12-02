@@ -15,7 +15,9 @@ These are primary responsibilities; scenario review, implementation and final co
 
 Teammate `HelloWorld2333666` contributed the commit-time, human-intervention and
 field-grounding extensions. Their commits and original result bundles are kept;
-integration fixes and acceptance checks are recorded separately.
+integration fixes and acceptance checks are recorded separately. PR #8 adds
+reviewed Final layout improvements, an inspectable matched case and a slimmer
+reproduction supplement.
 
 Teammate `qingyg086` contributed report figures and bootstrap intervals, paired
 trace analysis, a post-hoc router ablation and Milestone revisions. PRs #2–#6
@@ -39,7 +41,7 @@ are merged; the original frozen methods, data and scores are unchanged.
 | Natural-language extension | Frozen development diagnostic complete: all routes Handoff. A zero-call post-hoc re-parse (11 Nov) attributes every rejected claim to scope typing and exposes ignored holds; interface v3 is implemented and unit-tested but **experimental and unvalidated**. Its validation run on five unseen dev families was attempted on local `qwen3.8:27b` and failed before any generation: this Ollama build's MLX backend lacks structured-output support (HTTP 501, 0/30 calls). The failed bundle is preserved, and no validation result exists yet. No end-to-end readiness claim. | [Diagnostic audit](05_代码与实验/results/nl_extraction_dev_diagnostic_qwen_v1_audit.json), [Re-parse audit](05_代码与实验/results/nl_extraction_dev_reparse_v3_posthoc_v1_audit.json), [v3 runbook](05_代码与实验/README.md#interface-v3-and-the-failure-layer-re-parse) |
 | Component comparison | Post-hoc, zero-call reading of the frozen run. Typed direct routing exceeds the task-aware summary; their audited routes coincide. The primary audit bundles lookup and checking. Hidden holds account for their remaining harm. | [Factorial audit](05_代码与实验/results/factorial_ablation_heldout_posthoc_v1_audit.json), [Runbook](05_代码与实验/README.md#memory-x-verification-factorial) |
 | Final report | Submission copy: eight pages including references, course-linked CVPR template, all three names and agreement to share with classmates. Evidence, references and every page were checked on 2 Dec. Includes explicitly post-hoc analyses, scripted engineering acceptance and future work. Due 5 Dec, 23:59 Hong Kong time; not yet submitted. | [Final PDF](03_最终报告/Project_Final_Report_Yu_Yeung_Guo.pdf), [LaTeX source](03_最终报告/final_report.tex), [Canvas Final Report](https://canvas.ust.hk/courses/71916/assignments/465010) |
-| Supplement | Separate submission ZIP contains source, frozen evidence, failure records, tests, replay, presented slides and template sources, with file hashes and reproduction instructions. Both ZIP and code are below 10 MB. | [Supplement ZIP](03_最终报告/Project_Final_Supplement_Yu_Yeung_Guo.zip), [Packaging instructions](05_代码与实验/README.md#package-the-final-supplement) |
+| Supplement | Separate submission ZIP contains source, frozen evidence, failure records, tests, replay, template sources and a result-prefix provenance map, with file hashes and reproduction instructions; internal team notes and presented slides stay in the repository. Both ZIP and code are below 10 MB. | [Supplement ZIP](03_最终报告/Project_Final_Supplement_Yu_Yeung_Guo.zip), [Packaging instructions](05_代码与实验/README.md#package-the-final-supplement) |
 
 Exact calls, timings, tokens and scores live in manifests, summaries and audits. Historical pilots, failed gates and design changes are recorded in [项目复盘.md](项目复盘.md); the homepage is a current map, not a second experiment diary.
 
@@ -70,8 +72,8 @@ The [related-work review](05_代码与实验/docs/related-work.md) distinguishes
 
 The core experiments, ACE paper sharing and 30 Nov project presentation are
 complete. The two teammates' pushed branches have been integrated into `main`;
-all remote branch tips were checked on 30 Nov, with no outstanding PR or open
-Issue. This does not cover work that a teammate has not pushed.
+the new Final-report branch (PR #8) was reviewed and integrated on 2 Dec.
+Original author commits and all research evidence remain in Git. This does not cover work that a teammate has not pushed.
 
 The required remaining action is to upload the Final PDF and separate
 supplement ZIP, then verify the Canvas receipt and downloaded file hashes.

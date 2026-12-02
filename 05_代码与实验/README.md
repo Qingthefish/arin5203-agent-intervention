@@ -456,10 +456,11 @@ python3 scripts/package_final_supplement.py
 The ZIP is written to
 `../03_最终报告/Project_Final_Supplement_Yu_Yeung_Guo.zip`. It includes tracked
 research source, tests, configs, all archived results and failures, replay,
-technical documentation, the manuscript source, the unchanged 30 Nov presented
-slides/script and the retained course-template sources. The separate ACE
-paper-sharing assets remain in the research repository, outside this course-project
-ZIP. A manifest records the source Git revision, modified included paths
+technical documentation, the manuscript source and the retained course-template
+sources needed to rebuild it. `START_HERE.txt` carries the result-prefix
+provenance map. Internal team notes (`AGENTS.md`, `项目复盘.md`), the 30 Nov
+presented slides/script and the separate ACE paper-sharing assets remain in the
+research repository, outside this course-project ZIP. A manifest records the source Git revision, modified included paths
 and SHA-256 of each file. The builder verifies every archived hash and enforces
 10 MB limits for both the ZIP and included source code. Stage newly authored
 source files before building so they appear in the tracked-file inventory.
