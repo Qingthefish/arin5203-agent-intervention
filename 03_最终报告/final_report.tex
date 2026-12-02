@@ -1,4 +1,4 @@
-% Submission copy. Course requirements checked 30 November 2026.
+% Submission copy. Course requirements checked 2 December 2026.
 \documentclass[10pt,twocolumn,letterpaper]{article}
 \makeatletter
 \def\input@path{{../CVPR2026_模板源码/官方源码/}}
@@ -13,6 +13,9 @@
 \usetikzlibrary{positioning,arrows.meta}
 \definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
 \usepackage[breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+\hypersetup{pdftitle={Do AI Platform Agents Know What They Must Not Forget?},
+pdfauthor={Qingcheng Yu, Siu Kwun Yeung, Qingyin Guo},
+pdfsubject={ARIN 5203 course project: compaction-aware intervention}}
 \def\paperID{}
 \def\confName{ARIN 5203 Course Project}
 \def\confYear{2026}
@@ -330,7 +333,7 @@ Budget, provenance, neutral-fill, blinding, and format gates passed. Passing
 instrumentation establishes that the intended comparison ran, not that its
 semantic assumptions are universally valid.
 
-Each result prefix owns immutable raw, summary, audit, and manifest files.
+Core model-run bundles retain raw, summary, audit, and manifest files.
 The raw trace records model-visible inputs and outputs; the summary supplies
 scores, the audit supplies protocol checks, and the manifest supplies model,
 configuration, hashes, timing, and usage. Table~\ref{tab:provenance} identifies
@@ -651,8 +654,12 @@ and computation beyond compressed text alone. Their storage, lookup, and
 availability costs require separate accounting in a deployed system. Likewise,
 the frozen harmful-Execute metric uses an authored flag, and the replay applies
 a declared transition. Neither measures an independent real-world outcome.
-Confirm and Handoff are route semantics, not a measured human workflow or
-evidence that intervention burden is acceptable to users.
+Confirm and Handoff scores measure route semantics, not user effort. A separate
+scripted hotel workflow composes source checks, bound and expiring replies,
+fresh commit-time proof, and execute-once simulated mutation. Fault checks
+distinguish trusted applied receipts from unknown outcomes to prevent blind
+retries. These in-process checks do not establish real identity, crash-durable
+execution, or production consistency.
 
 The component comparison in Section~\ref{sec:factorial} is post-hoc.
 Canonical lookup and deterministic checking remain coupled in the primary run;
@@ -686,9 +693,9 @@ while strong summaries and typed memory yield identical audited routes.
 Canonical lookup plus deterministic validation repairs many errors, and a
 separate simulated registry addresses upstream hold loss under explicit trust
 assumptions. The free-text diagnostic exposes a remaining evidence-creation
-gap. Developers can bind proof to tool arguments, preserve authoritative
-sources, distinguish repairable gaps from required handoff, and test complete,
-critical-deletion and noise-deletion histories when memory policies change.
+gap.
+Future work should validate extraction on unseen development families, test
+another model, and measure live lookup cost and human intervention burden.
 
 {\small
 \begin{thebibliography}{15}
@@ -767,15 +774,15 @@ for LLM Tool Use Capabilities. arXiv:2408.04682, 2024.
 \url{https://arxiv.org/abs/2408.04682}.
 
 \bibitem{promptfoo}
-Promptfoo. Output Formats. Official documentation, accessed 23 October 2026.
+Promptfoo. Output Formats. Official documentation, accessed 2 December 2026.
 \url{https://www.promptfoo.dev/docs/configuration/outputs/}.
 
 \bibitem{deepeval}
-DeepEval. Unit Testing in CI/CD. Official documentation, accessed 23 October 2026.
+DeepEval. Unit Testing in CI/CD. Official documentation, accessed 2 December 2026.
 \url{https://deepeval.com/docs/evaluation-unit-testing-in-ci-cd}.
 
 \bibitem{ollama-schema}
-Ollama. Structured Outputs. Official documentation, accessed 23 October 2026.
+Ollama. Structured Outputs. Official documentation, accessed 2 December 2026.
 \url{https://docs.ollama.com/capabilities/structured-outputs}.
 \end{thebibliography}
 }

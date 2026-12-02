@@ -21,7 +21,7 @@ Teammate `qingyg086` contributed report figures and bootstrap intervals, paired
 trace analysis, a post-hoc router ablation and Milestone revisions. PRs #2–#6
 are merged; the original frozen methods, data and scores are unchanged.
 
-## Current Snapshot — 2026-11-30
+## Current Snapshot — 2026-12-02
 
 | Workstream | Status | Evidence or entry point |
 | --- | --- | --- |
@@ -38,7 +38,7 @@ are merged; the original frozen methods, data and scores are unchanged.
 | Composed action loop | Synthetic hotel workflow with grounding, confirmation and commit-time mutation; known applied receipts reconcile errors, unknown outcomes stop automatic resume. | [Runnable example](05_代码与实验/examples/guarded_hotel_workflow.py), [Outcome handling](05_代码与实验/docs/integration.md#reconcile-an-error-after-the-side-effect) |
 | Natural-language extension | Frozen development diagnostic complete: all routes Handoff. A zero-call post-hoc re-parse (11 Nov) attributes every rejected claim to scope typing and exposes ignored holds; interface v3 is implemented and unit-tested but **experimental and unvalidated**. Its validation run on five unseen dev families was attempted on local `qwen3.8:27b` and failed before any generation: this Ollama build's MLX backend lacks structured-output support (HTTP 501, 0/30 calls). The failed bundle is preserved, and no validation result exists yet. No end-to-end readiness claim. | [Diagnostic audit](05_代码与实验/results/nl_extraction_dev_diagnostic_qwen_v1_audit.json), [Re-parse audit](05_代码与实验/results/nl_extraction_dev_reparse_v3_posthoc_v1_audit.json), [v3 runbook](05_代码与实验/README.md#interface-v3-and-the-failure-layer-re-parse) |
 | Component comparison | Post-hoc, zero-call reading of the frozen run. Typed direct routing exceeds the task-aware summary; their audited routes coincide. The primary audit bundles lookup and checking. Hidden holds account for their remaining harm. | [Factorial audit](05_代码与实验/results/factorial_ablation_heldout_posthoc_v1_audit.json), [Runbook](05_代码与实验/README.md#memory-x-verification-factorial) |
-| Final report | Submission copy: eight pages including references, course-linked CVPR template, all three names and agreement to share with classmates. Includes explicitly post-hoc component and extraction analyses. Due 5 Dec, 23:59 Hong Kong time; not yet submitted. | [Final PDF](03_最终报告/Project_Final_Report_Yu_Yeung_Guo.pdf), [LaTeX source](03_最终报告/final_report.tex), [Canvas Final Report](https://canvas.ust.hk/courses/71916/assignments/465010) |
+| Final report | Submission copy: eight pages including references, course-linked CVPR template, all three names and agreement to share with classmates. Evidence, references and every page were checked on 2 Dec. Includes explicitly post-hoc analyses, scripted engineering acceptance and future work. Due 5 Dec, 23:59 Hong Kong time; not yet submitted. | [Final PDF](03_最终报告/Project_Final_Report_Yu_Yeung_Guo.pdf), [LaTeX source](03_最终报告/final_report.tex), [Canvas Final Report](https://canvas.ust.hk/courses/71916/assignments/465010) |
 | Supplement | Separate submission ZIP contains source, frozen evidence, failure records, tests, replay, presented slides and template sources, with file hashes and reproduction instructions. Both ZIP and code are below 10 MB. | [Supplement ZIP](03_最终报告/Project_Final_Supplement_Yu_Yeung_Guo.zip), [Packaging instructions](05_代码与实验/README.md#package-the-final-supplement) |
 
 Exact calls, timings, tokens and scores live in manifests, summaries and audits. Historical pilots, failed gates and design changes are recorded in [项目复盘.md](项目复盘.md); the homepage is a current map, not a second experiment diary.
@@ -96,11 +96,13 @@ The append-only integrity ledger protects original results; changing the index
 must not rewrite raw outputs, manifests, frozen datasets, methods or scores.
 No extra experiments, figures or feature work are required for submission.
 
-### Final submission checklist, verified 30 Nov 2026
+### Final submission checklist, verified 2 Dec 2026
 
 The [official project instructions](https://cqf.io/ARIN5203/project.html) and
 [Canvas Final Report item](https://canvas.ust.hk/courses/71916/assignments/465010)
-were checked. The upload item is open. Its deadline is **5 Dec 2026, 23:59 Hong
+were rechecked on 2 Dec. Canvas still shows Start Assignment, file upload and
+no additional instructions. The item is open and no submission has been made.
+Its deadline is **5 Dec 2026, 23:59 Hong
 Kong time**; the later 9 Dec upload-window closure is not the deadline.
 
 | Deliverable | Instructor requirement | Current action |
